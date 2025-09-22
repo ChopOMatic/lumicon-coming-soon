@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumicon — Video</title>
+  <meta name="robots" content="noindex">
+  <style>
+    html, body { height: 100%; margin: 0; background: #000; }
+    .wrap { position: fixed; inset: 0; overflow: hidden; background: #000; }
+    video.bg {
+      position: absolute; top: 50%; left: 50%;
+      min-width: 100vw; min-height: 100vh;
+      transform: translate(-50%, -50%);
+      width: 100vw; height: 100vh; object-fit: cover;
+      background: #000;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <video class="bg" autoplay muted loop playsinline preload="auto" poster="/video/poster.jpg">
+      <source src="/video/video.webm" type="video/webm">
+      <source src="/video/video.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <script>
+    const v = document.querySelector('video');
+    const tryPlay = () => { v && v.play().catch(() => {}); };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); });
+    ['touchstart','click'].forEach(evt => window.addEventListener(evt, () => { tryPlay(); }, { once: true, passive: true }));
+  </script>
+</body>
+</html>
